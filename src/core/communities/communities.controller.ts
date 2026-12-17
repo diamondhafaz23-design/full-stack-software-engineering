@@ -1,0 +1,37 @@
+
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Query,
+  ParseIntPipe,
+} from '@nestjs/common';
+
+import { CommunitiesService } from './communities.service.js';
+import type { Community } from './community.interface.js';
+
+@Controller('communities')
+export class CommunitiesController {
+  constructor(
+    private readonly communitiesService: CommunitiesService,
+  ) {}
+
+  @Get()
+  findAll(@Query('search') search?: string): Community[] {
+    return this.communitiesService.findAll(search);
+  }
+
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number): Community {
+    return this.communitiesService.findOne(id);
+  }
+
+  @Post()
+  create(
+    @Body() data: Omit<Community, 'id' | 'createdAt'>,
+  ): Community {
+    return this.communitiesService.create(data);
+  }
+}
